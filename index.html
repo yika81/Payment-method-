@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payments - CrakRevenue</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #eef2f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      max-width: 820px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+
+    /* Header bar */
+    .top-bar {
+      background: #0b1a2b;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #f5a623;
+    }
+
+    .top-bar .title {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .top-bar .title span {
+      color: #f5a623;
+    }
+    .top-bar .menu {
+      color: #aaa;
+      font-size: 14px;
+      display: flex;
+      gap: 24px;
+    }
+    .top-bar .menu span {
+      color: #fff;
+      font-weight: 500;
+    }
+    .top-bar .tagline {
+      color: #f5a623;
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    /* Sub-nav */
+    .sub-nav {
+      background: #f8fafc;
+      padding: 12px 24px;
+      display: flex;
+      gap: 32px;
+      border-bottom: 1px solid #e4e9f0;
+      font-size: 14px;
+      font-weight: 500;
+      color: #2c3e50;
+    }
+    .sub-nav .active {
+      color: #f5a623;
+      border-bottom: 2px solid #f5a623;
+      padding-bottom: 8px;
+    }
+
+    /* Main content */
+    .content {
+      padding: 24px 28px 20px 28px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0b1a2b;
+      margin-bottom: 18px;
+      letter-spacing: -0.2px;
+    }
+
+    /* Table */
+    .table-wrap {
+      border: 1px solid #e4e9f0;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .table-header {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.5fr;
+      background: #f4f7fc;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #1e2a3a;
+      border-bottom: 1px solid #e4e9f0;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.5fr;
+      padding: 12px 18px;
+      font-size: 14px;
+      color: #1e2a3a;
+      border-bottom: 1px solid #f0f3f8;
+      background: #fff;
+    }
+    .table-row:last-child {
+      border-bottom: none;
+    }
+
+    .status-paid {
+      color: #1e7e34;
+      background: #e3f5e8;
+      padding: 2px 12px;
+      border-radius: 30px;
+      display: inline-block;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.3px;
+    }
+    .status-processed {
+      color: #b76e0a;
+      background: #fff1d6;
+      padding: 2px 12px;
+      border-radius: 30px;
+      display: inline-block;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.3px;
+    }
+    .status-pending {
+      color: #7d4b9a;
+      background: #efe6f9;
+      padding: 2px 12px;
+      border-radius: 30px;
+      display: inline-block;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .amount {
+      font-weight: 600;
+      color: #0b1a2b;
+    }
+
+    /* Method box */
+    .method-box {
+      background: #f9fbfd;
+      border: 1px dashed #bcc8d6;
+      border-radius: 8px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .method-box .label {
+      font-size: 14px;
+      color: #2c3e50;
+    }
+    .method-box .add-link {
+      color: #f5a623;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      background: #fff6e6;
+      padding: 6px 18px;
+      border-radius: 30px;
+      border: 1px solid #f5a623;
+      transition: 0.2s;
+    }
+    .method-box .add-link:hover {
+      background: #f5a623;
+      color: #fff;
+    }
+
+    /* Footer */
+    .footer {
+      background: #f8fafc;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #6b7a8b;
+      border-top: 1px solid #e4e9f0;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .footer a {
+      color: #6b7a8b;
+      text-decoration: none;
+      margin: 0 8px 0 0;
+    }
+    .footer a:hover {
+      color: #f5a623;
+    }
+    .footer .copy {
+      color: #8a99ab;
+    }
+
+    /* small tweaks */
+    .sub-text {
+      font-size: 12px;
+      color: #8a99ab;
+      margin-bottom: 14px;
+      margin-top: -8px;
+    }
+
+    .badge-cell {
+      display: flex;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- Top bar -->
+    <div class="top-bar">
+      <div class="title">Payments – <span>CrakRevenue</span></div>
+      <div class="menu">
+        <span>Menu</span> CRAKREVENUE
+        <span class="tagline">Follow the White</span>
+      </div>
+    </div>
+
+    <!-- Sub navigation -->
+    <div class="sub-nav">
+      <span>Current Period</span>
+      <span>Next Payment</span>
+      <span class="active">Payment History</span>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <div class="section-title">Payment History</div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <div class="table-header">
+          <div>Payment</div>
+          <div>Status</div>
+          <div>Amount</div>
+        </div>
+
+        <!-- Jan -->
+        <div class="table-row">
+          <div>Jan 2026</div>
+          <div><span class="status-paid">Paid</span></div>
+          <div class="amount">$1,245.50</div>
+        </div>
+        <!-- Feb -->
+        <div class="table-row">
+          <div>Feb 2026</div>
+          <div><span class="status-paid">Paid</span></div>
+          <div class="amount">$987.00</div>
+        </div>
+        <!-- Mar -->
+        <div class="table-row">
+          <div>Mar 2026</div>
+          <div><span class="status-paid">Paid</span></div>
+          <div class="amount">$1,502.30</div>
+        </div>
+        <!-- Apr -->
+        <div class="table-row">
+          <div>Apr 2026</div>
+          <div><span class="status-processed">Processed</span></div>
+          <div class="amount">$1,100.00</div>
+        </div>
+        <!-- May -->
+        <div class="table-row">
+          <div>May 2026</div>
+          <div><span class="status-pending">Pending</span></div>
+          <div class="amount">$1,345.75</div>
+        </div>
+        <!-- Jun -->
+        <div class="table-row">
+          <div>Jun 2026</div>
+          <div><span class="status-pending">Pending</span></div>
+          <div class="amount">$1,210.40</div>
+        </div>
+      </div>
+
+      <!-- Method -->
+      <div class="method-box">
+        <span class="label">You have not yet entered a payment method</span>
+        <a href="#" class="add-link">Add method →</a>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div>
+        <a href="#">Support</a>
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms & conditions</a>
+      </div>
+      <div class="copy">Crakrevenue © 2010 – 2024 All Rights Reserved</div>
+    </div>
+
+  </div>
+</body>
+</html>
